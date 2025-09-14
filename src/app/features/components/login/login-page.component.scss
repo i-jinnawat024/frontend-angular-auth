@@ -1,0 +1,18 @@
+.card {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+}
+.form-input {
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-color);
+}
+.form-input:focus {
+  border-color: var(--primary-color);
+}
+.form-label {
+  color: var(--text-color);
+}
+.primary-link {
+  color: var(--primary-color);
+}

@@ -1,0 +1,85 @@
+<div class="timeline-container" style="background-color: var(--bg-color); color: var(--text-color)">
+  <div class="absolute top-4 right-4 z-20">
+    <button
+      (click)="toggleTheme()"
+      [attr.aria-label]="'Switch to ' + (currentTheme() === 'light' ? 'dark' : 'light') + ' theme'"
+    >
+      <span class="material-symbols-outlined">
+        {{ currentTheme() === 'dark' ? 'light_mode' : 'dark_mode' }}
+      </span>
+    </button>
+  </div>
+  <div
+    class="relative min-h-screen flex items-center justify-center bg-[var(--background-color)] overflow-hidden"
+  >
+    <div
+      class="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-gradient-to-r from-[#4A90E2] to-[#8AB4F8] rounded-full opacity-10 dark:opacity-20 blur-3xl"
+    ></div>
+    <div
+      class="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-gradient-to-l from-[#4A90E2] to-[#8AB4F8] rounded-full opacity-10 dark:opacity-20 blur-3xl"
+    ></div>
+    <main class="relative z-10 w-full max-w-md p-4">
+      <div class="card rounded-2xl p-8 shadow-lg">
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-bold">Welcome Back</h1>
+        </div>
+        <form class="space-y-6" (ngSubmit)="onSubmit()" #f="ngForm" novalidate>
+          <div>
+            <label class="block text-sm font-medium form-label" for="username">Username</label>
+            <div class="mt-1">
+              <input
+                autocomplete="username"
+                class="form-input block w-full appearance-none rounded-lg border px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-1 sm:text-sm"
+                id="username"
+                name="username"
+                required
+                [(ngModel)]="model.username"
+                type="text"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium form-label" for="password">Password</label>
+            <div class="mt-1 relative">
+              <input
+                autocomplete="current-password"
+                class="form-input block w-full appearance-none rounded-lg border px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-1 sm:text-sm"
+                id="password"
+                name="password"
+                required
+                [(ngModel)]="model.password"
+                [type]="showPassword() ? 'text' : 'password'"
+              />
+              <button
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-[var(--primary-color)]"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                type="button"
+              >
+                <span class="material-symbols-outlined">{{ showPassword() ? 'visibility_off' : 'visibility' }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-end">
+            <div class="text-sm">
+              <a class="font-medium primary-link hover:opacity-80" href="/register"
+                >Forgot your password?</a
+              >
+            </div>
+          </div>
+          <div>
+            <button
+              class="group relative flex w-full justify-center rounded-lg border border-transparent bg-gradient-to-r from-[#4A90E2] to-[#8AB4F8] py-2.5 px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-offset-2 focus:ring-offset-[var(--card-background-color)]"
+              [disabled]="loading() || f.invalid"
+              type="submit"
+            >
+              <span *ngIf="!loading(); else loadingTpl">Log In</span>
+              <ng-template #loadingTpl>Loading...</ng-template>
+            </button>
+          </div>
+          <p *ngIf="error()" class="text-red-500 text-sm">{{ error() }}</p>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
